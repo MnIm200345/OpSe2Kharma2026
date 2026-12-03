@@ -1,4 +1,4 @@
-package gui;
+package gui.guiAutovermietungen;
 
 import business.AutovermietungModel;
 import javafx.event.ActionEvent;
@@ -51,7 +51,7 @@ public class AutovermietungView {
 	public AutovermietungView(AutovermietungControl autovermietungControl, Stage primaryStage,AutovermietungModel autovermietungModel) {
 		
 		this.autovermietungControl = autovermietungControl;
-		this.autovermietungModel = autovermietungModel;
+		this.autovermietungModel = AutovermietungModel.getInstance();
 		
 		Scene scene = new Scene(this.pane, 700, 340);
     	primaryStage.setScene(scene);

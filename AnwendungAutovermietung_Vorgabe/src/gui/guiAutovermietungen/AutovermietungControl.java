@@ -1,4 +1,4 @@
-package gui;
+package gui.guiAutovermietungen;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileReader;
@@ -7,28 +7,27 @@ import java.io.IOException;
 
 import business.*;
 import javafx.stage.Stage;
+import ownUtil.*;
 
-public class AutovermietungControl {
+public class AutovermietungControl implements Observer{
 	private AutovermietungModel autovermietungModel;
 	private AutovermietungView autovermietungView;
 	
-	public AutovermietungControl(Stage primaryStage) {
-		this.autovermietungModel = new AutovermietungModel();
+	public AutovermietungControl(Stage primaryStage){
+		this.autovermietungModel = AutovermietungModel.getInstance();
 		this.autovermietungView = new AutovermietungView(this, primaryStage, autovermietungModel);
+		
+		this.autovermietungModel.addObserver(this);
 	}
 	
 	public void nehmeAutoAuf(){
     	try{ 
-    		Auto auto = new Auto(
+    		autovermietungModel.setAuto(new Auto(
     			autovermietungView.getTxtKennzeichen().getText(), 
    	            autovermietungView.getTxtTyp().getText(),
    	            autovermietungView.getTxtModell().getText(),
    	            Float.parseFloat(autovermietungView.getTxtTagespreis().getText()),
-    		    autovermietungView.getTxtVermietetVonBis().getText().split(";"));
-    		
-    		autovermietungModel.setAuto(auto);
-    		
-    		autovermietungView.zeigeInformationsfensterAn("Das Auto wurde aufgenommen!");
+    		    autovermietungView.getTxtVermietetVonBis().getText().split(";")));
        	}
        	catch(Exception exc){
        		autovermietungView.zeigeFehlermeldungsfensterAn(exc.getMessage());
@@ -38,7 +37,6 @@ public class AutovermietungControl {
 	public void leseAusDatei(String typ){
     	try {
     		autovermietungModel.leseAusDatei(typ);
-    		autovermietungView.zeigeInformationsfensterAn("Die Autos wurden gelesen");
 		}
 		catch(IOException exc){
 			autovermietungView.zeigeFehlermeldungsfensterAn(
@@ -53,8 +51,6 @@ public class AutovermietungControl {
 	public void schreibeAutoInCsvDatei() {
 		try {
 			autovermietungModel.schreibeAutoInCsvDatei();
-   			autovermietungView.zeigeInformationsfensterAn(
-	   			"Die Autos wurden gespeichert!");
 		}	
 		catch(IOException exc){
 			autovermietungView.zeigeFehlermeldungsfensterAn(
@@ -64,6 +60,12 @@ public class AutovermietungControl {
 			autovermietungView.zeigeFehlermeldungsfensterAn(
 				"Unbekannter Fehler beim Speichern!");
 		}
+	}
+
+	@Override
+	public void update() {
+		// TODO Auto-generated method stub
+		this.autovermietungView.zeigeAutosAn();
 	}
 	
 }

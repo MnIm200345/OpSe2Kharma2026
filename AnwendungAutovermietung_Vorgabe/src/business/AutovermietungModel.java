@@ -1,21 +1,42 @@
 package business;
 
 import fileCreatorsKharma.*;
+import javafx.beans.InvalidationListener;
+import ownUtil.*;
+
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Vector;
 
-public class AutovermietungModel {
+public class AutovermietungModel implements Observable{
 	private Auto auto;
 
+	private Vector<Observer> observers =  new Vector<Observer>();
+	
+	private static AutovermietungModel instance;
+	
+	private AutovermietungModel() {
+	}
+	
+	
+	public static AutovermietungModel getInstance() {
+		if(instance == null) {
+			instance = new AutovermietungModel();
+		}
+		
+		return instance;
+	}
+	
 	public Auto getAuto() {
 		return auto;
 	}
 
 	public void setAuto(Auto auto) {
 		this.auto = auto;
+		notifyObservers();
 	}
 	
 	
@@ -38,6 +59,7 @@ public class AutovermietungModel {
 				);
 		
 		reader.schliesseDatei();
+		notifyObservers();
 	}
 	
 	public void schreibeAutoInCsvDatei() throws IOException{
@@ -47,6 +69,27 @@ public class AutovermietungModel {
 			aus.write(auto.gibAutoZurueck(';'));
 			aus.close();
    			
+			notifyObservers();
+	}
+
+
+	@Override
+	public void addObserver(Observer obs) {
+		this.observers.addElement(obs);
+	}
+
+
+	@Override
+	public void removeObserver(Observer obs) {
+		this.observers.removeElement(obs);
+	}
+
+
+	@Override
+	public void notifyObservers() {
+		for(Observer obs  : observers) {
+			obs.update();
+		}
 	}
 
 	
