@@ -1,4 +1,5 @@
 package gui.guiFahrzeuguebersicht;
+import business.Auto;
 import business.AutovermietungModel;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -72,11 +73,14 @@ public class Fahrzeuguebersichtview {
     }
    
     public void zeigeAutosAn(){
-    		if(autosModel.getAuto() != null){
-    			txtAnzeigeAutos.setText(
-    				autosModel.getAuto()
- 				.gibAutoZurueck(' '));
-    		}
+    	if(autosModel.getAuto().size() >  0){
+       		
+       		StringBuffer text = new StringBuffer();
+       		for(Auto auto: autosModel.getAuto()) {
+       			text.append(auto.gibAutoZurueck(' ') + "\n");
+       		}
+       		txtAnzeigeAutos.setText(text.toString());
+       	}
     		else{
     			zeigeInformationsfensterAn(
  				"Bisher wurde kein Auto aufgenommen!");

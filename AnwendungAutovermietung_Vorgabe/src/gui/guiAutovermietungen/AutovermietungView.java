@@ -1,6 +1,6 @@
 package gui.guiAutovermietungen;
 
-import business.AutovermietungModel;
+import business.*;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.scene.Scene;
@@ -155,18 +155,18 @@ public class AutovermietungView {
 		     	autovermietungControl.leseAusDatei("txt");
 		    }
     	});
-	    mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
-			@Override
-			public void handle(ActionEvent e) {
-				autovermietungControl.schreibeAutoInCsvDatei();
-			}	
-	    });
+	    mnItmCsvExport.setOnAction(e -> {autovermietungControl.schreibeAutoInCsvDatei();});
     }
     
    public void zeigeAutosAn(){
-   	if(autovermietungModel.getAuto() != null){
-   		txtAnzeige.setText(
-   			autovermietungModel.getAuto().gibAutoZurueck(' '));
+   	if(autovermietungModel.getAuto().size() >  0){
+   		
+   		StringBuffer text = new StringBuffer();
+   		for(Auto auto: autovermietungModel.getAuto()) {
+   			
+   			text.append(auto.gibAutoZurueck(' ') + "\n");
+   		}
+   		txtAnzeige.setText(text.toString());
    	}
    	else{
    		zeigeInformationsfensterAn("Bisher wurde kein Auto aufgenommen!");

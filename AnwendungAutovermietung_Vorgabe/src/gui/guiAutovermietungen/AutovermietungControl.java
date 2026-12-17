@@ -22,7 +22,7 @@ public class AutovermietungControl implements Observer{
 	
 	public void nehmeAutoAuf(){
     	try{ 
-    		autovermietungModel.setAuto(new Auto(
+    		autovermietungModel.addAuto(new Auto(
     			autovermietungView.getTxtKennzeichen().getText(), 
    	            autovermietungView.getTxtTyp().getText(),
    	            autovermietungView.getTxtModell().getText(),

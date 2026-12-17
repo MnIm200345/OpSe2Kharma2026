@@ -10,6 +10,11 @@ public class Auto {
     
     public Auto(String kennzeichen, String typ, String modell,
        	float tagespreis, String[] vermietetVonBis){
+    	
+    	if(vermietetVonBis ==  null) {
+    		throw new IllegalArgumentException();
+    	}
+    	
     	this.kennzeichen = kennzeichen;
       	this.typ = typ;
        	this.modell = modell;

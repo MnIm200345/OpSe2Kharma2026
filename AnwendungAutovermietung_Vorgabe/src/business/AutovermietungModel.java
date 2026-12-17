@@ -9,10 +9,11 @@ import java.io.BufferedWriter;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Vector;
 
 public class AutovermietungModel implements Observable{
-	private Auto auto;
+	private ArrayList<Auto> autos = new ArrayList<Auto>();
 
 	private Vector<Observer> observers =  new Vector<Observer>();
 	
@@ -30,12 +31,12 @@ public class AutovermietungModel implements Observable{
 		return instance;
 	}
 	
-	public Auto getAuto() {
-		return auto;
+	public ArrayList<Auto> getAuto() {
+		return autos;
 	}
 
-	public void setAuto(Auto auto) {
-		this.auto = auto;
+	public void addAuto(Auto auto) {
+		this.autos.add(auto);
 		notifyObservers();
 	}
 	
@@ -50,13 +51,13 @@ public class AutovermietungModel implements Observable{
 		
 		ReaderProductKharma reader = readerCreatorKharma.factorymethod();
 		String[] zeile = reader.leseAusDatei();
-		this.auto = new Auto(zeile[0], 
+		addAuto(new Auto(zeile[0], 
 				zeile[1], 
 				zeile[2], 
 				Float.parseFloat(zeile[3]), 
 				zeile[4].split("_")
 				
-				);
+				));
 		
 		reader.schliesseDatei();
 		notifyObservers();
@@ -66,7 +67,10 @@ public class AutovermietungModel implements Observable{
 		
 			BufferedWriter aus 
 				= new BufferedWriter(new FileWriter("AutosAusgabe.csv", true));
-			aus.write(auto.gibAutoZurueck(';'));
+			
+			for(Auto auto: autos) {
+				aus.write(auto.gibAutoZurueck(';'));
+			}	
 			aus.close();
    			
 			notifyObservers();
